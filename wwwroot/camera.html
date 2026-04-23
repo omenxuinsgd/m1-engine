@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Open Camera</title>
+</head>
+<body>
+
+    <video id="camera" autoplay playsinline></video>
+    <br>
+    <button onclick="openCamera()">Open Camera</button>
+    <canvas id="canvas"></canvas>
+    <button onclick="takePhoto()">Capture</button>
+    <script>
+
+        async function openCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    //video: { facingMode: "environment" } // back camera video: { facingMode: "user" } front
+                    video: { facingMode: "user" }
+
+                });
+
+                const video = document.getElementById("camera");
+                video.srcObject = stream;
+
+            } catch (err) {
+                console.error("Camera error:", err);
+                alert("Camera access denied or not available");
+            }
+        }
+
+        function stopCamera() {
+            const video = document.getElementById("camera");
+            const stream = video.srcObject;
+
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                video.srcObject = null;
+            }
+        }
+
+        function takePhoto() {
+            const video = document.getElementById("camera");
+            const canvas = document.getElementById("canvas");
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(video, 0, 0);
+
+            const imageData = canvas.toDataURL("image/png");
+            console.log(imageData); // base64 image
+        }
+
+    </script>
+</body>
+</html>

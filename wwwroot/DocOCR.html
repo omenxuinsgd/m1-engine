@@ -1,0 +1,45 @@
+﻿<div class="container-fluid px-4" id="doc-ocr">
+    <h1>Document Scanner</h1>
+    <br>
+    <div class="row">
+        <div class="col-xl-6">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-camera me-1"></i>Show Camera
+                    <button onclick="DocCamera()" class="bg-primary text-white">Open Camera</button>
+                    <button onclick="stopDocCamera()" class="bg-primary text-white">Stop Camera</button>
+                </div>
+                <div class="card-body">
+                    <video id="camera" autoplay playsinline style="width: 10%; height: 10%; object-fit: contain; background: black; display: none;"></video>
+                    <canvas id="canvas" style="width: 100%; height: auto; object-fit: contain;"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-6">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar me-1"></i>
+                    OCR Information
+                    <button onclick="takeDocOCR()" class="bg-primary text-white">Take OCR</button>
+                    <button onclick="takeBarcodeQrOCR()" class="bg-primary text-white">Read Barcode or QR Code</button>
+                </div>
+                <div class="card-body">
+                    <img id="resultImage" style="width: 10%; height: 10%; object-fit: contain; background: black; display: none;" />
+                    <canvas id="resultCanvas" style="width: 100%; height: auto; object-fit: contain;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar me-1"></i>
+                    Information Status
+                </div>
+                <div class="card-body"><pre id="resultJson"></pre></div>
+            </div>
+        </div>
+    </div>
+    <br /><hr /><br />
+</div>

@@ -1,0 +1,170 @@
+{
+  "Version": 1,
+  "ManifestType": "Build",
+  "Endpoints": [
+    {
+      "Route": "Printer.html",
+      "AssetFile": "Printer.html",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "3616"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"j0RI2Odt4NxbWG8LvZ0VEd7Fl6g6aP7z9yXR1lg6LGI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 10 Mar 2026 08:16:59 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-j0RI2Odt4NxbWG8LvZ0VEd7Fl6g6aP7z9yXR1lg6LGI="
+        }
+      ]
+    },
+    {
+      "Route": "Printer.r97jhuvrcm.html",
+      "AssetFile": "Printer.html",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "3616"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"j0RI2Odt4NxbWG8LvZ0VEd7Fl6g6aP7z9yXR1lg6LGI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 10 Mar 2026 08:16:59 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "r97jhuvrcm"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-j0RI2Odt4NxbWG8LvZ0VEd7Fl6g6aP7z9yXR1lg6LGI="
+        },
+        {
+          "Name": "label",
+          "Value": "Printer.html"
+        }
+      ]
+    },
+    {
+      "Route": "fingerprint.f49omlhohy.html",
+      "AssetFile": "fingerprint.html",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "12020"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"0WHMbS1cGF/UosalnJFkdWWbbu73mCXF409G/K9CA0A=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 10 Mar 2026 08:16:59 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "f49omlhohy"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-0WHMbS1cGF/UosalnJFkdWWbbu73mCXF409G/K9CA0A="
+        },
+        {
+          "Name": "label",
+          "Value": "fingerprint.html"
+        }
+      ]
+    },
+    {
+      "Route": "fingerprint.html",
+      "AssetFile": "fingerprint.html",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "12020"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"0WHMbS1cGF/UosalnJFkdWWbbu73mCXF409G/K9CA0A=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 10 Mar 2026 08:16:59 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-0WHMbS1cGF/UosalnJFkdWWbbu73mCXF409G/K9CA0A="
+        }
+      ]
+    }
+  ]
+}

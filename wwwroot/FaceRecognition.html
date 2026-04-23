@@ -1,0 +1,68 @@
+<div class="container-fluid px-4" id="page-face">
+    <h1>Face Recognition</h1>
+    <br>
+    <div class="row">
+        <div class="col-xl-6">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-camera me-1"></i>Show Camera &nbsp; &nbsp;
+                    <!--<select id="cameraSelect"></select>
+                    <button onclick="applyCamera()">Use Camera</button> &nbsp;
+                    <button onclick="openCamera()" class="bg-primary text-white">Open Camera</button>
+                    <button onclick="stopCamera()" class="bg-primary text-white">Stop Camera</button>-->
+                    <button onclick="takePhoto()" class="bg-primary text-white">Tracking Face</button>
+                    <button onclick="EnrollPhoto()" class="bg-primary text-white">Save Enroll</button>
+                    <!--<button onclick="takeInfo()" class="bg-primary text-white">Getting Information</button> -->
+                </div>
+                <div class="card-body"><canvas id="camera" style="width: 100%; height: 100%; object-fit: contain; background: black;"></canvas></div>
+            </div>
+        </div>
+        <div class="col-xl-6">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar me-1"></i>
+                    Face Recognition Information
+                </div>
+                <div class="card-body"><canvas id="canvas" style="width: 100%; height: 100%; object-fit: contain; background: black;"></canvas></div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar me-1"></i>
+                    Personal Biometric Data
+                </div>
+                <div class="card-body">
+                    <table id="datatablesSimple" class="table">
+                        <thead>
+                            <tr>
+                                <th>UserID</th>
+                                <th>Name</th>
+                                <th>Address</th>
+                                <th>Image</th>
+                                <th>Date</th>
+                                <th>Option</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody_face">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar me-1"></i>
+                    Information Status
+                </div>
+                <div class="card-body"><pre id="resultJson"></pre></div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,214 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v6.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v6.0": {
+      "M-ONE-IO-service/1.0.0": {
+        "dependencies": {
+          "SeetaFace6Sharp.Extension.ImageSharp": "1.0.10",
+          "SeetaFace6Sharp.runtime.win.x64": "1.0.10",
+          "System.Drawing.Common": "10.0.1",
+          "System.Reactive": "6.1.0",
+          "BouncyCastle.Crypto": "1.8.1.0",
+          "pcsc-sharp": "3.6.1.0",
+          "PCSC": "7.0.1.0",
+          "PCSC.Iso7816": "7.0.1.0",
+          "SmartCardApi": "1.0.0.0",
+          "Tesseract": "5.2.0.0",
+          "TesseractOCR": "5.5.1.0"
+        },
+        "runtime": {
+          "M-ONE-IO-service.dll": {}
+        }
+      },
+      "SeetaFace6Sharp/1.0.10": {
+        "runtime": {
+          "lib/net6.0/SeetaFace6Sharp.dll": {
+            "assemblyVersion": "1.0.10.0",
+            "fileVersion": "1.0.10.0"
+          }
+        }
+      },
+      "SeetaFace6Sharp.Extension.ImageSharp/1.0.10": {
+        "dependencies": {
+          "SeetaFace6Sharp": "1.0.10",
+          "SixLabors.ImageSharp": "3.1.6"
+        },
+        "runtime": {
+          "lib/net6.0/SeetaFace6Sharp.Extension.ImageSharp.dll": {
+            "assemblyVersion": "1.0.10.0",
+            "fileVersion": "1.0.10.0"
+          }
+        }
+      },
+      "SeetaFace6Sharp.runtime.win.x64/1.0.10": {},
+      "SixLabors.ImageSharp/3.1.6": {
+        "runtime": {
+          "lib/net6.0/SixLabors.ImageSharp.dll": {
+            "assemblyVersion": "3.0.0.0",
+            "fileVersion": "3.1.6.0"
+          }
+        }
+      },
+      "System.Drawing.Common/10.0.1": {
+        "runtime": {
+          "lib/netstandard2.0/System.Drawing.Common.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.125.57005"
+          }
+        }
+      },
+      "System.Reactive/6.1.0": {
+        "runtime": {
+          "lib/net6.0/System.Reactive.dll": {
+            "assemblyVersion": "6.1.0.0",
+            "fileVersion": "6.1.0.62682"
+          }
+        }
+      },
+      "BouncyCastle.Crypto/1.8.1.0": {
+        "runtime": {
+          "BouncyCastle.Crypto.dll": {
+            "assemblyVersion": "1.8.1.0",
+            "fileVersion": "1.8.15362.1"
+          }
+        }
+      },
+      "pcsc-sharp/3.6.1.0": {
+        "runtime": {
+          "pcsc-sharp.dll": {
+            "assemblyVersion": "3.6.1.0",
+            "fileVersion": "3.6.1.0"
+          }
+        }
+      },
+      "PCSC/7.0.1.0": {
+        "runtime": {
+          "PCSC.dll": {
+            "assemblyVersion": "7.0.1.0",
+            "fileVersion": "7.0.1.0"
+          }
+        }
+      },
+      "PCSC.Iso7816/7.0.1.0": {
+        "runtime": {
+          "PCSC.Iso7816.dll": {
+            "assemblyVersion": "7.0.1.0",
+            "fileVersion": "7.0.1.0"
+          }
+        }
+      },
+      "SmartCardApi/1.0.0.0": {
+        "runtime": {
+          "SmartCardApi.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "Tesseract/5.2.0.0": {
+        "runtime": {
+          "Tesseract.dll": {
+            "assemblyVersion": "5.2.0.0",
+            "fileVersion": "5.2.0.0"
+          }
+        }
+      },
+      "TesseractOCR/5.5.1.0": {
+        "runtime": {
+          "TesseractOCR.dll": {
+            "assemblyVersion": "5.5.1.0",
+            "fileVersion": "5.5.1.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "M-ONE-IO-service/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "SeetaFace6Sharp/1.0.10": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-rPSbW2j9psrgQBOUdYKGK2OLUkyMRo1ME7ZhcTH4FJGzomSMsjPUUvV4wCykBFLMs3BVmuw+SSN2WqJV7AdpeA==",
+      "path": "seetaface6sharp/1.0.10",
+      "hashPath": "seetaface6sharp.1.0.10.nupkg.sha512"
+    },
+    "SeetaFace6Sharp.Extension.ImageSharp/1.0.10": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-SbRHKuhNBEYuCIY3/o3UBPEaECNHMsmxveEVfEuq93j4NXl/Q6KSVuVd0sOrf+VkDl2wVPskm0z6x+cnBkYNSw==",
+      "path": "seetaface6sharp.extension.imagesharp/1.0.10",
+      "hashPath": "seetaface6sharp.extension.imagesharp.1.0.10.nupkg.sha512"
+    },
+    "SeetaFace6Sharp.runtime.win.x64/1.0.10": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-6+DJXrlAO/w6+UXACkXSXzHuSDSYOpvYB4MpmXBdbAmIs/mbGrkxHgA2VP69fs6BBJEAd1/rymnKGE5/lRd0rQ==",
+      "path": "seetaface6sharp.runtime.win.x64/1.0.10",
+      "hashPath": "seetaface6sharp.runtime.win.x64.1.0.10.nupkg.sha512"
+    },
+    "SixLabors.ImageSharp/3.1.6": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-dHQ5jugF9v+5/LCVHCWVzaaIL6WOehqJy6eju/0VFYFPEj2WtqkGPoEV9EVQP83dHsdoqYaTuWpZdwAd37UwfA==",
+      "path": "sixlabors.imagesharp/3.1.6",
+      "hashPath": "sixlabors.imagesharp.3.1.6.nupkg.sha512"
+    },
+    "System.Drawing.Common/10.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-cmkIduwyVPfuO8kNehu3xNcjo26nMgUoJyfso9S/zTO85YovvPPG0/AFLjanx1iVgQ80OpJVnLb1jU3aIKNLdg==",
+      "path": "system.drawing.common/10.0.1",
+      "hashPath": "system.drawing.common.10.0.1.nupkg.sha512"
+    },
+    "System.Reactive/6.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-M5cCC1ZMkZr9jbSQGTHnVkb5TDN67qWCV7AP8TAHdGkvDlu0puT5NzemESNn9+HkYIDpWpocP68/i+/ame2/2w==",
+      "path": "system.reactive/6.1.0",
+      "hashPath": "system.reactive.6.1.0.nupkg.sha512"
+    },
+    "BouncyCastle.Crypto/1.8.1.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "pcsc-sharp/3.6.1.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "PCSC/7.0.1.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "PCSC.Iso7816/7.0.1.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "SmartCardApi/1.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Tesseract/5.2.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "TesseractOCR/5.5.1.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

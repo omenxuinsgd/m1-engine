@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Registration</title>
+        <link href="css/styles.css" rel="stylesheet" />
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    </head>
+    <body class="bg-primary">
+        <div id="layoutAuthentication">
+            <div id="layoutAuthentication_content">
+                <main>
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-7">
+                                <div class="card shadow-lg border-0 rounded-lg mt-5">
+                                    <div class="card-header"><h3 class="text-center font-weight-light my-4">M-One-AIO Registration</h3></div>
+                                    <div class="card-body">
+                                        <form>
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <div class="form-floating mb-3 mb-md-0">
+                                                        <input class="form-control" id="inputuserid" type="text" placeholder="Enter User ID" />
+                                                        <label for="inputuserid">ID Card</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-floating mb-3">
+                                                <input class="form-control" id="inputfullname" type="text" placeholder="Enter Your FullName" />
+                                                <label for="inputfullname">FullName</label>
+                                            </div>
+                                            <div class="form-floating mb-3">
+                                                <input class="form-control" id="inputaddress" type="text" placeholder="Enter Your Address" />
+                                                <label for="inputaddress">Address</label>
+                                            </div>
+                                            <div class="mt-4 mb-0">
+                                                <div class="d-grid"><a class="btn btn-primary btn-block" id="btnSend">Send</a></div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div class="card-footer text-center py-3">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+            <div id="layoutAuthentication_footer">
+                <footer class="py-4 bg-light mt-auto">
+                    <div class="container-fluid px-4">
+                        <div class="d-flex align-items-center justify-content-between small">
+                            <div class="text-muted">Copyright &copy; Your Website 2026</div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+        <script>
+            document.getElementById("btnSend").addEventListener("click", async function (e) {
+
+                e.preventDefault(); // important because button is inside form
+
+                const userId = document.getElementById("inputuserid").value.trim();
+                const fullName = document.getElementById("inputfullname").value.trim();
+                const address = document.getElementById("inputaddress").value.trim();
+
+                if (!userId || !fullName || !address) {
+                    alert("Please fill all fields before continue.");
+                    return;
+                }
+
+                const formData = new FormData();
+                formData.append("userId", userId);
+                formData.append("Name", fullName);
+                formData.append("Address", address);
+
+                try {
+                    const response = await fetch("https://localhost:7180/api/face/registration", {
+                        method: "POST",
+                        body: formData
+                    });
+
+                if (response.ok) {
+                    localStorage.setItem("registrationData", JSON.stringify({
+                        userId,
+                        fullName,
+                        address
+                    }));
+
+                    window.location.replace("index_registration.html");
+                    return;
+                }
+
+                const result = await response.json();
+                alert("Error: " + (result.message || "Unknown error"));
+
+                } catch (error) {
+                    console.error(error);
+                    alert("Server error");
+                }
+
+            });
+
+        </script>
+        <script src="js/scripts.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    </body>
+</html>

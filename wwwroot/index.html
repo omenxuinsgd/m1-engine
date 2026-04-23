@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>AIO-ALL-IN-ONE</title>
+    <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+    <link href="css/styles.css" rel="stylesheet" />
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+</head>
+<body class="sb-nav-fixed">
+    <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+        <!-- Navbar Brand-->
+        <a class="navbar-brand ps-3" href="index.html">M-ONE</a>
+        <!-- Sidebar Toggle-->
+    </nav>
+    <div id="layoutSidenav">
+        <div id="layoutSidenav_content">
+            <main id="mainContent">
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4">M-ONE-AIO (ALL IN ONE)</h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item active">M-ONE-AIO</li>
+                    </ol>
+                    <div class="row">
+                        <div class="col-xl-6">
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <i class="fas fa-laptop me-1"></i>
+                                    REGISTRATION PERSONAL BIOMETRIC
+                                </div>
+                                <div class="card-body">
+                                    <button type="button" onclick="goToRegistration()" class="btn btn-primary btn-lg" style="width:100%;height:300px;">REGISTRATION</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-6">
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <i class="fas fa-laptop me-1"></i>
+                                    PERSONAL BIOMETRIC LIVE VERIFICATION
+                                </div>
+                                <div class="card-body"><button type="button" onclick="goToFinding()" class="btn btn-primary btn-lg" style="width:100%;height:300px;">VERIFICATION</button></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script>
+        function goToRegistration() {
+            window.location.href = "https://localhost:7180/registration.html";
+        }
+        function goToFinding() {
+            window.location.href = "https://localhost:7180/index_tracking.html";
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>

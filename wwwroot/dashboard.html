@@ -1,0 +1,69 @@
+<div class="container-fluid px-4" id="page-dashboard">
+    <h1 class="mt-4">Dashboard</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item active">Dashboard</li>
+	</ol>
+    <div class="row">
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-primary text-white mb-4">
+                <div class="card-body">Total Face Recognition</div>
+                <div class="card-footer d-flex align-items-center justify-content-between">
+                    <b class="small text-white stretched-link"> People Face : </b>
+                    <div class="small text-white"><b id="faceRecognition_"></b></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-warning text-white mb-4">
+                <div class="card-body">Total Palm Vein</div>
+                <div class="card-footer d-flex align-items-center justify-content-between">
+                    <b class="small text-white stretched-link"> People Palm Vein : </b>
+                    <div class="small text-white"><b id="palmVein_"></b></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-success text-white mb-4">
+                <div class="card-body">Total Finger Print</div>
+                <div class="card-footer d-flex align-items-center justify-content-between">
+                    <b class="small text-white stretched-link"> People Finger Print : </b>
+                    <div class="small text-white"><b id="fingerPrint_"></b></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-danger text-white mb-4">
+                <div class="card-body">Total Signature</div>
+                <div class="card-footer d-flex align-items-center justify-content-between">
+                    <b class="small text-white stretched-link"> People Signature : </b>
+                    <div class="small text-white"><b id="signature_"></b></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar me-1"></i>
+                    Data Personal
+                </div>
+                <div class="card-body">
+                    <table id="datatablesSimple" class="table">
+                        <thead>
+                            <tr>
+                                <th>UserID</th>
+                                <th>Name</th>
+                                <th>Address</th>
+                                <th>Date</th>
+                                <th>Option</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody_registration">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

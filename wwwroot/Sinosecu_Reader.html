@@ -1,0 +1,66 @@
+﻿<div class="container-fluid px-4">
+    <h1>Scanner Controll</h1>
+    <br>
+    <div class="row">
+        <div class="col-xl-3">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-camera me-1"></i>Image Profil
+                    <button onclick="startScanner()">Start Scanner</button>
+                    <button onclick="stopScanner()">Stop Scanner</button>
+                </div>
+                <div class="card-body"><img id="profilImg" style="width: 100%; height: 100%; object-fit: contain; background: black;" /></div>
+            </div>
+        </div>
+        <div class="col-xl-3">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-camera me-1"></i>
+                    Image UV
+                </div>
+                <div class="card-body"><img id="uvImg" style="width: 100%; height: 100%; object-fit: contain; background: black;" /></div>
+            </div>
+        </div>
+        <div class="col-xl-3">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-camera me-1"></i>
+                    Image IR
+                </div>
+                <div class="card-body"><img id="irImg" style="width: 100%; height: 100%; object-fit: contain; background: black;" /></div>
+            </div>
+        </div>
+        <div class="col-xl-3">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-camera me-1"></i>
+                    Image RGB1
+                </div>
+                <div class="card-body"><img id="rgbImg" style="width: 100%; height: 100%; object-fit: contain; background: black;" /></div>
+            </div>
+        </div>
+        <div class="col-xl-3">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-camera me-1"></i>
+                    Image RGB2
+                </div>
+                <div class="card-body"><img id="oImg" style="width: 100%; height: 100%; object-fit: contain; background: black;" /></div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar me-1"></i>
+                    Information Status
+                    <button onclick="showImagesScanner()" class="bg-primary text-white">Getting Images</button>
+                    <button onclick="loadMrz()" class="bg-primary text-white">Getting Information MRZ</button>
+                    <button onclick="loadDG()" class="bg-primary text-white">Getting Information DG</button>
+                </div>
+                <div class="card-body"><pre id="mrzResult"></pre></div>
+            </div>
+        </div>
+    </div>
+</div>

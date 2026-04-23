@@ -1,0 +1,42 @@
+﻿<div class="container-fluid px-4" id="page-sign">
+    <h1>Signature</h1>
+    <br>
+    <div class="row">
+        <div class="col-xl-6">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-camera me-1"></i>Sign Below
+                    <button onclick="clearCanvas()">Clear</button>
+                    <button onclick="saveSignature()">Save</button>
+                </div>
+                <div class="card-body"><canvas id="signature" width="500" height="200"></canvas></div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar me-1"></i>
+                    Personal Biometric Data
+                </div>
+                <div class="card-body">
+                    <table id="datatablesSimple" class="table">
+                        <thead>
+                            <tr>
+                                <th>UserID</th>
+                                <th>Name</th>
+                                <th>Address</th>
+                                <th>Image</th>
+                                <th>Date</th>
+                                <th>Option</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody_signature">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

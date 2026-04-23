@@ -1,0 +1,68 @@
+<div class="container-fluid px-4" id="finger-print">
+    <h1>Finger Print</h1>
+    <br>
+    <div class="row">
+        <div class="col-xl-6">
+            <div class="card mb-4">
+                <div class="card-header"> <i class="fas fa-camera me-1"></i>Setting</div>
+                <div class="card-body">
+                    <div class="config-row">
+                        <!-- Mode Capture -->
+                        <div class="config-item">
+                            <label>Mode Capture</label>
+                            <select id="mode">
+                                <option value="0">LeftFinger</option>
+                                <option value="1">RightFinger</option>
+                                <option value="2">BothThumb</option>
+                                <option value="3">OneFinger</option>
+                                <option value="4">Roll</option>
+                                <option value="5">TenFinger</option>
+                            </select>
+                        </div>
+                        <span id="deviceStatus">Device: CLOSED</span>
+                    </div><br />
+                    <div>
+                        <button id="btnOpen">Open Device</button>
+                        <button id="btnClose">Close Device</button>
+                        <button id="btnStart">Start Capture</button>
+                        <button id="btnStop">Stop Capture</button>
+                    </div><br />
+                    <h3>Capture</h3>
+                    <button id="btnEnroll">Start Enroll</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-6">
+            <div class="card mb-4">
+                <div class="card-header"><i class="fas fa-camera me-1"></i>Preview</div>
+                <div class="card-body"><canvas id="fingerprint_img" style="width: 100%; height: 100%; object-fit: contain;"></canvas></div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar me-1"></i>
+                    Personal Biometric Data
+                </div>
+                <div class="card-body">
+                    <table id="datatablesSimple" class="table">
+                        <thead>
+                            <tr>
+                                <th>UserID</th>
+                                <th>Name</th>
+                                <th>Address</th>
+                                <th>Image</th>
+                                <th>Date</th>
+                                <th>Option</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody_finger">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,42 @@
+﻿<div class="container-fluid px-4" id="page-thermalprint">
+    <h2>🖨 Thermal Printer Panel</h2>
+    <div class="row">
+        <div class="col-xl-6">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-camera me-1"></i>Terminal
+                </div>
+                <div class="card-body">
+                    <!-- PRINT TEXT -->
+                    <div class="section">
+                        <h3>Print Text</h3>
+                        <input type="text" id="txtText" placeholder="Enter text to print" />
+                        <button onclick="printText()">Print</button>
+                    </div>
+
+                    <!-- PRINT QR -->
+                    <div class="section">
+                        <h3>Print QR Code</h3>
+                        <input type="text" id="txtQR" placeholder="Enter QR content" />
+                        <button onclick="printQR()">Print QR</button>
+                    </div>
+
+                    <!-- PRINT BARCODE -->
+                    <div class="section">
+                        <h3>Print Barcode</h3>
+                        <input type="text" id="txtBarcode" placeholder="Enter barcode number" />
+                        <button onclick="printBarcode()">Print Barcode</button>
+                    </div>
+
+                    <!-- SAMPLE RECEIPT -->
+                    <div class="section">
+                        <h3>Print Sample Receipt</h3>
+                        <button onclick="printSample()">Print Sample</button>
+                    </div>
+
+                    <div id="result">Status: --- </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

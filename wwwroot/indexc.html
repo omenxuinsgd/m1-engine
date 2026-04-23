@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NFC Passport Reader</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        pre {
+            background: #222;
+            color: #0f0;
+            padding: 15px;
+            overflow-x: auto;
+        }
+        img {
+            margin-top: 10px;
+            border: 2px solid #333;
+            max-width: 300px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>📘 NFC Passport Reader</h2>
+
+    <button onclick="setBAC()">1️⃣ Set BAC Keys</button>
+    <button onclick="startNFC()">2️⃣ Start NFC</button>
+    <button onclick="getMRZ()">3️⃣ Get MRZ</button>
+    <button onclick="getImage()">4️⃣ Get Face Image</button>
+    <form id="form">
+        <input type="file" name="image" />
+        <button>Upload</button>
+    </form>
+    <h3>OCR</h3>
+    <pre id="result"></pre>
+    <h3>Status</h3>
+    <div id="status"></div>
+
+    <h3>MRZ Data</h3>
+    <pre id="mrz"></pre>
+
+    <h3>DG2 Face Image</h3>
+    <img id="face" />
+
+    <script>
+        const baseUrl = "https://localhost:7180"; // adjust port if needed
+
+        function setStatus(msg) {
+            document.getElementById("status").innerText = msg;
+        }
+
+        async function setBAC() {
+            const res = await fetch(`${baseUrl}/api/nfc/BACKey`);
+            setStatus(await res.text());
+        }
+
+        async function startNFC() {
+            const res = await fetch(`${baseUrl}/api/nfc/start`);
+            setStatus(await res.text());
+        }
+
+        async function getMRZ() {
+            const res = await fetch(`${baseUrl}/api/nfc/mrz`);
+            const text = await res.text();
+            document.getElementById("mrz").textContent = text;
+        }
+
+        function getImage() {
+            document.getElementById("face").src =
+                `${baseUrl}/api/nfc/image?ts=` + new Date().getTime(); // prevent cache
+        }
+    </script>
+    <script>
+        document.getElementById("form").onsubmit = async e => {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+
+            const res = await fetch("https://localhost:7180/api/ocr/mrz", {
+                method: "POST",
+                body: formData
+            });
+
+            if (!res.ok) {
+                console.error(await res.text());
+                return;
+            }
+
+            const data = await res.json();   // ✅ READ ONCE
+
+            console.log("OCR RESULT:", data);
+            document.getElementById("result").textContent =
+                JSON.stringify(data, null, 2);
+        };
+    </script>
+    <form id="form_face">
+        <input type="file" name="frame" />
+        <button type="submit">Send</button>
+    </form>
+    <h3>Face Recognition</h3>
+    <img id="resultImg" />
+    <pre id="resultJson"></pre>
+
+    <script>
+        document.getElementById("form_face").onsubmit = async e => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+
+            // Example: call tracking API to get image with rectangle
+            const res = await fetch("/api/face/tracking", {
+                method: "POST",
+                body: formData
+            });
+
+            if (res.ok) {
+                const blob = await res.blob();
+                document.getElementById("resultImg").src = URL.createObjectURL(blob);
+            }
+
+            // Example: call attributes API
+            const attrRes = await fetch("/api/face/attributes", {
+                method: "POST",
+                body: formData
+            });
+
+            if (attrRes.ok) {
+                const json = await attrRes.json();
+                document.getElementById("resultJson").textContent = JSON.stringify(json, null, 2);
+            }
+
+            // Example: call enrollment API
+            const enrollRes = await fetch("/api/face/enroll", {
+                method: "POST",
+                body: formData
+            });
+
+            if (enrollRes.ok) {
+                const features = await enrollRes.json();
+                console.log("Enrollment features:", features);
+            }
+        };
+    </script>
+    <form id="matchForm">
+        <input type="file" name="frame1" />
+        <input type="file" name="frame2" />
+        <button type="submit">Compare Faces</button>
+    </form>
+    <h3>Matching Face</h3>
+    <pre id="matchResult"></pre>
+
+    <script>
+        document.getElementById("matchForm").onsubmit = async e => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+
+            const res = await fetch("/api/face/match", {
+                method: "POST",
+                body: formData
+            });
+
+            if (res.ok) {
+                const result = await res.json();
+                document.getElementById("matchResult").textContent = JSON.stringify(result, null, 2);
+            } else {
+                document.getElementById("matchResult").textContent = await res.text();
+            }
+        };
+    </script>
+
+</body>
+</html>

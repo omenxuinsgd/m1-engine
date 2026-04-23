@@ -1,0 +1,82 @@
+﻿<div class="container-fluid px-4" id="page-palmvein">
+    <h1>Palm Vein</h1>
+    <br>
+    <div class="row">
+        <div class="col-xl-6">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-camera me-1"></i>Show RGB Camera
+                    <button onclick="startpalm()">Capture start</button>
+                    <button onclick="finishpalm()">Capture finish</button>
+                    <button onclick="EnrollPalm()" class="bg-primary text-white">Enroll</button>
+                </div>
+                <div class="card-body"><canvas id="palm1" style="width: 100%; height: 100%; object-fit: contain; background: black;"></canvas></div>
+            </div>
+        </div>
+        <div class="col-xl-6">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-camera me-1"></i>
+                    Show IR Camera
+                </div>
+                <div class="card-body"><canvas id="palm2" style="width: 100%; height: 100%; object-fit: contain; background: black;"></canvas></div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar me-1"></i>
+                    Personal Biometric Data
+                </div>
+                <div class="card-body">
+                    <table id="datatablesSimple" class="table">
+                        <thead>
+                            <tr>
+                                <th>UserID</th>
+                                <th>Name</th>
+                                <th>Address</th>
+                                <th>Image IR</th>
+                                <th>Image RGB</th>
+                                <th>Date</th>
+                                <th>Option</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody_palm">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br/>
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar me-1"></i>
+                    Information Status
+                </div>
+                <div class="card-body"><pre id="status"></pre></div>
+            </div>
+        </div>
+    </div>
+    <!--<br /><hr /><br />
+     Upload & Compare
+    <h3>Compare Images</h3>
+    <label>IR Image 1</label>
+    <input type="file" id="ir1" required />
+
+    <label>IR Image 2</label>
+    <input type="file" id="ir2" required />
+
+    <label>RGB Image 1</label>
+    <input type="file" id="rgb1" required />
+
+    <label>RGB Image 2</label>
+    <input type="file" id="rgb2" required />
+
+    <button onclick="compareUpload()">Compare</button>
+    <pre id="compareResult"></pre><hr />-->
+</div>

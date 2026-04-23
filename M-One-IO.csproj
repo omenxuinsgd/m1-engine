@@ -1,0 +1,73 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>M_One_IO</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="HidSharp" Version="2.6.4" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="6.0.25" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="6.0.25">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="OpenCvSharp4" Version="4.11.0.20250507" />
+    <PackageReference Include="OpenCvSharp4.runtime.win" Version="4.11.0.20250507" />
+    <PackageReference Include="SeetaFace6Sharp.Extension.ImageSharp" Version="1.0.10" />
+    <PackageReference Include="SeetaFace6Sharp.runtime.win.x64" Version="1.0.10" />
+    <PackageReference Include="SixLabors.ImageSharp.Drawing" Version="2.1.7" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+    <PackageReference Include="System.Drawing.Common" Version="6.0.0" />
+    <PackageReference Include="System.Management" Version="7.0.0" />
+    <PackageReference Include="ZXing.Net" Version="0.16.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Crypto">
+      <HintPath>..\M-ONE-IO-service\LIB\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="Device.Core">
+      <HintPath>fingerprint\Device.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="M-ONE-IO-service">
+      <HintPath>LIB\M-ONE-IO-service.dll</HintPath>
+    </Reference>
+    <Reference Include="nunit.framework">
+      <HintPath>LIB\nunit.framework.dll</HintPath>
+    </Reference>
+    <Reference Include="PCSC">
+      <HintPath>LIB\PCSC.dll</HintPath>
+    </Reference>
+    <Reference Include="pcsc-sharp">
+      <HintPath>LIB\pcsc-sharp.dll</HintPath>
+    </Reference>
+    <Reference Include="PCSC.Iso7816">
+      <HintPath>LIB\PCSC.Iso7816.dll</HintPath>
+    </Reference>
+    <Reference Include="SmartCardApi">
+      <HintPath>LIB\SmartCardApi.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reactive.Core">
+      <HintPath>LIB\System.Reactive.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reactive.Interfaces">
+      <HintPath>LIB\System.Reactive.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reactive.Linq">
+      <HintPath>LIB\System.Reactive.Linq.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reactive.PlatformServices">
+      <HintPath>LIB\System.Reactive.PlatformServices.dll</HintPath>
+    </Reference>
+    <Reference Include="Tesseract">
+      <HintPath>LIB\Tesseract.dll</HintPath>
+    </Reference>
+    <Reference Include="TesseractOCR">
+      <HintPath>LIB\TesseractOCR.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>
