@@ -24,6 +24,37 @@ namespace M_One_IO.Controllers
         }
         private static Process _scannerProcess;
         private static readonly object _lock = new object();
+        public static void ForceKillScanner()
+        {
+            try
+            {
+                lock (_lock)
+                {
+                    if (_scannerProcess != null)
+                    {
+                        if (!_scannerProcess.HasExited)
+                        {
+                            _scannerProcess.Kill(true);
+                            _scannerProcess.WaitForExit(3000);
+                        }
+
+                        _scannerProcess.Dispose();
+                        _scannerProcess = null;
+                    }
+                }
+
+                // extra fallback by name
+                foreach (var p in Process.GetProcessesByName("HLTunnelExample.NET-2k10"))
+                {
+                    try
+                    {
+                        p.Kill();
+                    }
+                    catch { }
+                }
+            }
+            catch { }
+        }
 
         [HttpGet("scanner_start")]
         public IActionResult Start()

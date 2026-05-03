@@ -62,5 +62,7 @@ app.UseStaticFiles();
 
 // 4️⃣ Map controllers
 app.MapControllers();
+
+M_ONE_IO.Controllers.CameraBuffer.Init(); // Inisialisasi di sini
 // 5️⃣ Run app
 app.Run();

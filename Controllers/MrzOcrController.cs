@@ -78,24 +78,17 @@ namespace M_One_IO.Controllers
             if (src.Empty())
                 return BadRequest("Invalid image");
 
-            Cv2.Resize(src, src, new OpenCvSharp.Size(), 2.5, 2.5, InterpolationFlags.Lanczos4);
-            // 2. grayscale
-            Cv2.CvtColor(src, src, ColorConversionCodes.BGR2GRAY);
-            //Cv2.CvtColor(src, src, ColorConversionCodes.BGR2HSV);
+            src = CleanForOCR(src);
+            // SAVE IMAGE
+            string folder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "saved");
+            if (!Directory.Exists(folder))
+                Directory.CreateDirectory(folder);
 
-
-            // 3. sharpen
-            float[,] data = new float[,]{{ 0, -1, 0 }, { -1, 5, -1 },{ 0, -1, 0 }};
-            Mat kernel = Mat.FromArray(data);
-            Cv2.Filter2D(src, src, -1, kernel);
-
-            // 4. threshold
-            Cv2.Threshold(src, src, 0, 255,
-                ThresholdTypes.Binary | ThresholdTypes.Otsu);
-            
+            string fileName = "doc_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".jpg";
+            string fullPath = Path.Combine(folder, fileName);
+            Cv2.ImWrite(fullPath, src);
 
             Cv2.ImEncode(".jpg", src, out byte[] outputBytes);
-            // Convert image to Base64
             string base64Image = Convert.ToBase64String(outputBytes);
             var result = _ocr.ReadDoc(outputBytes);
 
@@ -212,14 +205,15 @@ namespace M_One_IO.Controllers
                 return BadRequest("Invalid image");
 
             Result result = null;
-
             // STEP 1: try original
+            src = CleanForOCR(src);
             result = Decode(src);
             if (result != null) return OkResult(result);
 
             // STEP 2: grayscale only
             Mat gray = new Mat();
             Cv2.CvtColor(src, gray, ColorConversionCodes.BGR2GRAY);
+            gray = CleanForOCR(gray);
             result = Decode(gray);
             if (result != null) return OkResult(result);
 
@@ -227,8 +221,9 @@ namespace M_One_IO.Controllers
             Mat thresh = new Mat();
             Cv2.AdaptiveThreshold(gray, thresh, 255,
                 AdaptiveThresholdTypes.GaussianC,
-                ThresholdTypes.Binary, 11, 2);
+                ThresholdTypes.Binary, 31, 12);
 
+            thresh = CleanForOCR(thresh);
             result = Decode(thresh);
             if (result != null) return OkResult(result);
 
@@ -245,13 +240,24 @@ namespace M_One_IO.Controllers
         }
         private Result Decode(Mat mat)
         {
+            Mat gray = new Mat();
+
+            if (mat.Channels() == 3)
+                Cv2.CvtColor(mat, gray, ColorConversionCodes.BGR2GRAY);
+            else
+                gray = mat.Clone();
+
+            byte[] data = new byte[gray.Rows * gray.Cols];
+            Marshal.Copy(gray.Data, data, 0, data.Length);
+
             var reader = new BarcodeReaderGeneric
             {
                 AutoRotate = true,
-                TryInverted = true,   // IMPORTANT for QR
+                TryInverted = true,
                 Options = new ZXing.Common.DecodingOptions
                 {
                     TryHarder = true,
+                    PureBarcode = false,
                     PossibleFormats = new[]
                     {
                 BarcodeFormat.QR_CODE,
@@ -263,13 +269,10 @@ namespace M_One_IO.Controllers
                 }
             };
 
-            byte[] data = new byte[mat.Rows * mat.Cols];
-            Marshal.Copy(mat.Data, data, 0, data.Length);
-
             var luminance = new RGBLuminanceSource(
                 data,
-                mat.Width,
-                mat.Height,
+                gray.Width,
+                gray.Height,
                 RGBLuminanceSource.BitmapFormat.Gray8
             );
 
@@ -285,7 +288,44 @@ namespace M_One_IO.Controllers
                 format = result.BarcodeFormat.ToString()
             });
         }
+        public Mat CleanForOCR(Mat src)
+        {
+            Mat gray = new Mat();
+            Mat denoise = new Mat();
+            Mat blur = new Mat();
+            Mat bin = new Mat();
+            Mat result = new Mat();
 
+            // 1 grayscale
+            Cv2.CvtColor(src, gray, ColorConversionCodes.BGR2GRAY);
 
+            // 2 remove raster noise
+            Cv2.FastNlMeansDenoising(gray, denoise, 15, 7, 21);
+
+            // 3 slight blur
+            Cv2.GaussianBlur(denoise, blur, new OpenCvSharp.Size(3, 3), 0);
+
+            // 4 OTSU (better than adaptive for your image)
+            Cv2.Threshold(
+                blur,
+                bin,
+                50,
+                255,
+                ThresholdTypes.Binary | ThresholdTypes.Otsu
+            );
+
+            Mat kernel = Cv2.GetStructuringElement(
+                MorphShapes.Rect,
+                new OpenCvSharp.Size(3, 3));
+
+            Cv2.MorphologyEx(
+                bin,
+                result,
+                MorphTypes.Open,
+                kernel
+            );
+
+            return result;
+        }
     }
 }

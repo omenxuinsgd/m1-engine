@@ -19,16 +19,19 @@ namespace M_One_IO.Controllers
         {
             var result = _printer.ExecutePrint(printer =>
             {
-                //printer.Init();
+                printer.Init();
 
                 printer.SetAlign(0); // LEFT
                 printer.SetFontNormal();
                 printer.SetBold(false);
-
+                //printer.Feed(1);
                 printer.PrintText(text);
                 // printer.sending_text();
 
-                printer.Feed(2);
+              
+                printer.Init();
+                Thread.Sleep(200);
+
             });
 
             return Ok(result);
@@ -41,11 +44,22 @@ namespace M_One_IO.Controllers
             {
                 printer.Init();
 
+               
+                //printer.Feed(1);
+
+                printer.SetFontNormal();
+                printer.SetBold(false);
+
+
                 printer.SetAlign(1); // CENTER
 
                 printer.PrintQRCode(qr, 6);
 
-                printer.Feed(1);
+                printer.Feed(2);
+                printer.Init();
+                Thread.Sleep(200);
+
+
             });
 
             return Ok(result);
@@ -62,7 +76,10 @@ namespace M_One_IO.Controllers
 
                 printer.PrintBarcode(barcode);
 
-                printer.Feed(1);
+                printer.Feed(2);
+                printer.Init();
+                Thread.Sleep(200);
+
             });
 
             return Ok(result);
@@ -102,9 +119,12 @@ namespace M_One_IO.Controllers
 
                 printer.SetAlign(1); // CENTER
 
-                printer.PrintQRCode("https://himalayakarya.com/", 6);
+                printer.PrintQRCode("https://himalayakarya.com/", 8);
 
                 printer.Feed(1);
+                printer.Init();
+                Thread.Sleep(200);
+
             });
 
             return Ok(result);

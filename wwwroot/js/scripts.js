@@ -1213,21 +1213,25 @@ window.DocCamera = async function () {
         cameras.forEach((cam, index) => {
             console.log(index, cam.label, cam.deviceId);
         });
-        //const czur = cameras.find(c => c.label.includes("CZUR"));
-        //const czur = cameras.find(c => c.label.includes("Logi C270"));
         const czur = cameras.find(c => c.label.includes("CZUR"));
+        //const czur = cameras.find(c => c.label.includes("Logi C270"));
+        //const czur = cameras.find(c => c.label.includes("HD USB Camera"));
         const stream = await navigator.mediaDevices.getUserMedia({
             video: {
                 deviceId: { exact: czur.deviceId },
                 width: { ideal: 3264 },
-                height: { ideal: 2448 }
+                height: { ideal: 2448 },
+                focusMode: "continuous"
             }
         });
 
         const video = document.getElementById("camera");
         video.srcObject = stream;
+        const canvas = document.getElementById("canvas");
 
         video.onloadedmetadata = () => {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
             startDetection();
         };
     } catch (err) {
@@ -1254,8 +1258,8 @@ window.takeDocOCR = async function () {
 
     const resultCanvas = document.getElementById("resultCanvas");
     const ctx = resultCanvas.getContext("2d");
-    sharpen(ctx, resultCanvas.width, resultCanvas.height);
-    increaseContrast(ctx, resultCanvas.width, resultCanvas.height);
+   // sharpen(ctx, resultCanvas.width, resultCanvas.height);
+    //increaseContrast(ctx, resultCanvas.width, resultCanvas.height);
 
     let counter = 0;
     const maxRetry = 2;
@@ -1314,8 +1318,8 @@ window.takeBarcodeQrOCR = async function () {
 
     const resultCanvas = document.getElementById("resultCanvas");
     const ctx = resultCanvas.getContext("2d");
-    sharpen(ctx, resultCanvas.width, resultCanvas.height);
-    increaseContrast(ctx, resultCanvas.width, resultCanvas.height);
+    //sharpen(ctx, resultCanvas.width, resultCanvas.height);
+    //increaseContrast(ctx, resultCanvas.width, resultCanvas.height);
 
     let counter = 0;
     const maxRetry = 2;
@@ -1369,6 +1373,7 @@ window.takeBarcodeQrOCR = async function () {
 
     isRun = false;
 }
+
 let dragOffset = { x: 0, y: 0 };
 window.startDetection = function () {
     const video = document.getElementById("camera");
@@ -1423,17 +1428,11 @@ window.startDetection = function () {
             return;
         }
 
-        //canvas.width = video.videoWidth;
-        //canvas.height = video.videoHeight;
-
-        canvas.width = 800;
-        canvas.height = 600;
+       //canvas.width = 816;
+       //canvas.height = 612;
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-        //sharpen(ctx, canvas.width, canvas.height);
-        //increaseContrast(ctx, canvas.width, canvas.height);
 
         if (!polygon) {
             const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
@@ -1451,56 +1450,6 @@ window.startDetection = function () {
     }
     detect();
 };
-function increaseContrast(ctx, width, height) {
-    const imageData = ctx.getImageData(0, 0, width, height);
-    const data = imageData.data;
-
-    const factor = 1.5; // increase contrast
-
-    for (let i = 0; i < data.length; i += 4) {
-        data[i] = 128 + factor * (data[i] - 128);     // R
-        data[i + 1] = 128 + factor * (data[i + 1] - 128); // G
-        data[i + 2] = 128 + factor * (data[i + 2] - 128); // B
-    }
-
-    ctx.putImageData(imageData, 0, 0);
-}
-function sharpen(ctx, width, height) {
-    const imageData = ctx.getImageData(0, 0, width, height);
-    const data = imageData.data;
-
-    const kernel = [
-        0, -1, 0,
-        -1, 5, -1,
-        0, -1, 0
-    ];
-
-    const copy = new Uint8ClampedArray(data);
-
-    for (let y = 1; y < height - 1; y++) {
-        for (let x = 1; x < width - 1; x++) {
-
-            for (let c = 0; c < 3; c++) {
-                let sum = 0;
-
-                for (let ky = -1; ky <= 1; ky++) {
-                    for (let kx = -1; kx <= 1; kx++) {
-
-                        const i = ((y + ky) * width + (x + kx)) * 4 + c;
-                        const k = kernel[(ky + 1) * 3 + (kx + 1)];
-
-                        sum += copy[i] * k;
-                    }
-                }
-
-                const i = (y * width + x) * 4 + c;
-                data[i] = Math.min(255, Math.max(0, sum));
-            }
-        }
-    }
-
-    ctx.putImageData(imageData, 0, 0);
-}
 function detectEdges(imageData) {
     const w = imageData.width;
     const h = imageData.height;
@@ -1577,6 +1526,8 @@ function cropFromRect(video, rect, resultCanvas, previewCanvas) {
     resultCanvas.height = sh * 2;
 
     ctx.drawImage(video, sx, sy, sw, sh, 0, 0, resultCanvas.width, resultCanvas.height);
+    cleanWithOpenCV(resultCanvas);
+
 }
 function getMousePos(canvas, evt) {
     const rect = canvas.getBoundingClientRect();
@@ -1588,6 +1539,19 @@ function getMousePos(canvas, evt) {
         x: (evt.clientX - rect.left) * scaleX,
         y: (evt.clientY - rect.top) * scaleY
     };
+}
+function cleanWithOpenCV(canvas) {
+    let src = cv.imread(canvas);
+    let gray = new cv.Mat();
+    let sharp = new cv.Mat();
+    cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY);
+    let kernel = cv.matFromArray(3, 3, cv.CV_32F, [0, -1, 0, -1, 5, -1, 0, -1, 0]);
+    cv.filter2D(gray, sharp, -1, kernel);
+    cv.imshow(canvas, sharp);
+    src.delete();
+    gray.delete();
+    sharp.delete();
+    kernel.delete();
 }
 ///////////////////////////////////////////////////////// Battery ////////////////////////////////////////
 window.GetBattery = async function () {

@@ -740,14 +740,33 @@ namespace M_ONE_IO.Controllers
         private static object _lock = new object();
         static bool initialized = false;
 
+        //public static void Init()
+        //{
+        //    if (!initialized)
+        //    {
+        //        livestreaming.InitSeeta();
+        //        InitCamera();
+        //        StartCapture();   // ← must call this
+        //        initialized = true;
+        //    }
+        //}
+
+        private static readonly object _initLock = new object();
+
         public static void Init()
         {
             if (!initialized)
             {
-                livestreaming.InitSeeta();
-                InitCamera();
-                StartCapture();   // ← must call this
-                initialized = true;
+                lock (_initLock)
+                {
+                    if (!initialized) // Double-check locking
+                    {
+                        livestreaming.InitSeeta();
+                        InitCamera();
+                        StartCapture();
+                        initialized = true;
+                    }
+                }
             }
         }
 

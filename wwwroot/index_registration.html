@@ -1,159 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="description" content="" />
-    <meta name="author" content="" />
-    <title>AIO-ALL-IN-ONE</title>
-    <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
-    <link href="css/styles.css" rel="stylesheet" />
-    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
-    <script>
-        function loadPage(page) {
-            fetch(page)
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error("Page not found");
-                    }
-                    return response.text();
-                })
-                .then(html => {
-                    const container = document.getElementById("mainContent");
-                    container.innerHTML = html;
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+		<meta name="description" content="" />
+		<meta name="author" content="" />
+		<title>AIO-ALL-IN-ONE</title>
+		<link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+		<link href="css/styles.css" rel="stylesheet" />
+		<script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+		<script async="" src="https://docs.opencv.org/4.x/opencv.js"></script>
+		<script>
 
-                    if (container.querySelector("#page-dashboard")) {
-                        initForm(0);
-                    }
-                    else if (container.querySelector("#page-face")) {
-                        initForm(1);
-                    }
-                    else if (container.querySelector("#page-palmvein")) {
-                        initForm(2);
-                    }
-                    else if (container.querySelector("#page-sign")) {
-                        initForm(3);
-                    }
-                    else if (container.querySelector("#page-ocr")) {
-                        initForm(4);
-                    }
-                    else if (container.querySelector("#finger-print")) {
-                        initForm(8);
-                    }
-                    else if (container.querySelector("#page-thermalprint")) {
-                        initForm(9);
-                    }
-                    else if (container.querySelector("#doc-ocr")) {}
-                })
-                .catch(err => {
-                    document.getElementById("mainContent").innerHTML = "<h3 class='text-danger'>Failed to load page</h3>";
-                    console.error(err);
-                });
-        }
+			function loadPage(page) {
+			fetch(page)
+			.then(response => {
+			if (!response.ok) {
+			throw new Error("Page not found");
+			}
+			return response.text();
+			})
+			.then(html => {
+			const container = document.getElementById("mainContent");
+			container.innerHTML = html;
 
-        document.addEventListener("DOMContentLoaded", event => {
-            loadPage('dashboard.html');
-        });
+			if (container.querySelector("#page-dashboard")) {
+			initForm(0);
+			}
+			else if (container.querySelector("#page-face")) {
+			initForm(1);
+			}
+			else if (container.querySelector("#page-palmvein")) {
+			initForm(2);
+			}
+			else if (container.querySelector("#page-sign")) {
+			initForm(3);
+			}
+			else if (container.querySelector("#page-ocr")) {
+			initForm(4);
+			}
+			else if (container.querySelector("#finger-print")) {
+			initForm(8);
+			}
+			else if (container.querySelector("#page-thermalprint")) {
+			initForm(9);
+			}
+			else if (container.querySelector("#doc-ocr")) { }
+			})
+			.catch(err => {
+			document.getElementById("mainContent").innerHTML = "<h3 class='text-danger'>Failed to load page</h3>";
+			console.error(err);
+			});
+			}
 
-    </script>
-	<style>
-		/* Container for the progress bar */
-		.progress-container {
-		width: 100%;
-		max-width: 400px;
-		background-color: #000;
-		border-radius: 25px;
-		overflow: hidden;
-		border: 1px solid #ccc;
-		}
+			document.addEventListener("DOMContentLoaded", event => {
+			loadPage('dashboard.html');
+			});
 
-		/* The progress fill */
-		.progress-bar {
-		height: 30px;
-		background-color: #ffffff;
-		width: 0%;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		color: white;
-		font-weight: bold;
-		transition: width 0.4s ease;
-		}
-	</style>
-</head>
-<body class="sb-nav-fixed">
-    <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
-        <!-- Navbar Brand-->
-        <a class="navbar-brand ps-3" href="index.html">M-ONE</a>
-        <!-- Sidebar Toggle-->
-        <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i class="fas fa-bars"></i></button>
-    </nav>
-    <div id="layoutSidenav">
-        <div id="layoutSidenav_nav">
-            <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
-                <div class="sb-sidenav-menu">
-                    <div class="nav">
-						
-						<a class="nav-link" href="#">
-							<div class="sb-nav-link-icon">
-								<i class="fas fa-tachometer-alt"></i>
+		</script>
+		<style>
+			/* Container for the progress bar */
+			.progress-container {
+			width: 100%;
+			max-width: 400px;
+			background-color: #000;
+			border-radius: 25px;
+			overflow: hidden;
+			border: 1px solid #ccc;
+			}
+
+			/* The progress fill */
+			.progress-bar {
+			height: 30px;
+			background-color: #ffffff;
+			width: 0%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-weight: bold;
+			transition: width 0.4s ease;
+			}
+		</style>
+	</head>
+	<body class="sb-nav-fixed">
+		<nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+			<!-- Navbar Brand-->
+			<a class="navbar-brand ps-3" href="index.html">M-ONE</a>
+			<!-- Sidebar Toggle-->
+			<button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!">
+				<i class="fas fa-bars"></i>
+			</button>
+		</nav>
+		<div id="layoutSidenav">
+			<div id="layoutSidenav_nav">
+				<nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+					<div class="sb-sidenav-menu">
+						<div class="nav">
+
+							<a class="nav-link" href="#">
+								<div class="sb-nav-link-icon">
+									<i class="fas fa-battery-three-quarters"></i>
+								</div>
+								<div class="progress-container">
+									<div class="progress-bar" id="Battery_persen"></div>
+								</div>&nbsp; &nbsp;
+								<div id="Battery_value"></div>%
+							</a>
+							<a class="nav-link" href="#" onclick="loadPage('dashboard.html')">
+								<div class="sb-nav-link-icon">
+									<i class="fas fa-tachometer-alt"></i>
+								</div>
+								Dashboard
+							</a>
+							<a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts" aria-expanded="false" aria-controls="collapseLayouts">
+								<div class="sb-nav-link-icon">
+									<i class="fas fa-columns"></i>
+								</div>
+								Enrollment
+								<div class="sb-sidenav-collapse-arrow">
+									<i class="fas fa-angle-down"></i>
+								</div>
+							</a>
+							<div class="collapse" id="collapseLayouts" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
+								<nav class="sb-sidenav-menu-nested nav">
+									<a class="nav-link" href="#" onclick="loadPage('FaceRecognition.html')">Face Recognition</a>
+									<a class="nav-link" href="#" onclick="loadPage('PalmVein.html')">Palm Vein</a>
+									<a class="nav-link" href="#" onclick="loadPage('FingerPrint.html')">Finger Print</a>
+									<a class="nav-link" href="#" onclick="loadPage('Signature.html')">Signature</a>
+								</nav>
 							</div>
-							<div class="progress-container">
-								<div class="progress-bar" id="Battery_persen"></div>
-							</div>&nbsp; &nbsp;
-							<div id="Battery_value"></div>%
-						</a>
-						<a class="nav-link" href="#" onclick="loadPage('dashboard.html')">
-                            <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
-							Dashboard
-						</a>
-                        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts" aria-expanded="false" aria-controls="collapseLayouts">
-                            <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
-                            Enrollment
-                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                        </a>
-                        <div class="collapse" id="collapseLayouts" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
-                            <nav class="sb-sidenav-menu-nested nav">
-                                <a class="nav-link" href="#" onclick="loadPage('FaceRecognition.html')">Face Recognition</a>
-                                <a class="nav-link" href="#" onclick="loadPage('PalmVein.html')">Palm Vein</a>
-                                <a class="nav-link" href="#" onclick="loadPage('FingerPrint.html')">Finger Print</a>
-                                <a class="nav-link" href="#" onclick="loadPage('Signature.html')">Signature</a>
-                            </nav>
-                        </div>
-                        <div class="sb-sidenav-menu-heading">Document Checking</div>
-                        <a class="nav-link" href="#" onclick="loadPage('PassportOCR.html')">Passport OCR</a>
-                        <a class="nav-link" href="#" onclick="loadPage('PassportReader.html')">Passport Reader</a>
-                        <a class="nav-link" href="#" onclick="loadPage('Thalles_Reader.html')">Passsport Validation</a>
-                        <a class="nav-link" href="#" onclick="loadPage('Thermalprint.html')">Printer</a>
-                        <a class="nav-link" href="#" onclick="loadPage('DocOCR.html')">Document Scanner</a>
-                    </div>
-                </div>
-                <div class="sb-sidenav-footer">
-                    <div class="small">Logged in as:</div>
-					M-ONE-AIO
-				</div>
-            </nav>
-        </div>
-        <div id="layoutSidenav_content">
-            <main id="mainContent">
+							<div class="sb-sidenav-menu-heading">Document Checking</div>
+							<a class="nav-link" href="#" onclick="loadPage('PassportOCR.html')">Passport OCR</a>
+							<a class="nav-link" href="#" onclick="loadPage('PassportReader.html')">Passport Reader</a>
+							<a class="nav-link" href="#" onclick="loadPage('Thalles_Reader.html')">Passsport Validation</a>
+							<a class="nav-link" href="#" onclick="loadPage('Thermalprint.html')">Printer</a>
+							<a class="nav-link" href="#" onclick="loadPage('DocOCR.html')">Document Scanner</a>
+						</div>
+					</div>
+					<div class="sb-sidenav-footer">
+						<div class="small">Logged in as:</div>
+						M-ONE-AIO
+					</div>
+				</nav>
+			</div>
+			<div id="layoutSidenav_content">
+				<main id="mainContent">
 
-			</main>
-            <script src="js/scripts.js"></script>
-            <footer class="py-4 bg-light mt-auto">
-                <div class="container-fluid px-4">
-                    <div class="d-flex align-items-center justify-content-between small">
-                        <div class="text-muted">Copyright &copy; Your Website 2026</div>
-                        <div>
-                            <a href="#">Privacy Policy</a>
-                            &middot;
-                            <a href="#">Terms &amp; Conditions</a>
-                        </div>
-                    </div>
-                </div>
-            </footer>
-        </div>
-    </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-</body>
+				</main>
+				<script src="js/scripts.js"></script>
+				<footer class="py-4 bg-light mt-auto">
+					<div class="container-fluid px-4">
+						<div class="d-flex align-items-center justify-content-between small">
+							<div class="text-muted">Copyright &copy; Your Website 2026</div>
+							<div>
+								<a href="#">Privacy Policy</a>
+								&middot;
+								<a href="#">Terms &amp; Conditions</a>
+							</div>
+						</div>
+					</div>
+				</footer>
+			</div>
+		</div>
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+	</body>
 </html>

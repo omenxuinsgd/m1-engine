@@ -80,7 +80,7 @@
                 formData.append("Address", address);
 
                 try {
-                    const response = await fetch("https://localhost:7180/api/face/registration", {
+                    const response = await fetch("http://localhost:7180/api/face/registration", {
                         method: "POST",
                         body: formData
                     });
